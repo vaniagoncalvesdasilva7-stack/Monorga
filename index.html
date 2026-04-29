@@ -271,19 +271,10 @@ h2{font-family:'DM Serif Display',serif;font-size:22px;margin-bottom:2px}
     <div id="fin-gardes-list"></div>
   </div>
 
-  <!-- Budget du mois -->
-  <div class="card" id="fin-budget-card">
-    <div class="ct">Budget du mois</div>
-    <div class="fr">
-      <label>Taux horaire (€/h)</label>
-      <input type="number" id="taux" value="8.71" step=".01" oninput="persist();renderFinances();renderDashboard()">
-    </div>
-    <div id="fin-budget"></div>
-    <div style="margin-top:12px">
-      <div class="fr"><label>Vie & loisirs (€/mois)</label><input type="number" id="b-vie" value="200" oninput="saveBudget();renderFinances()"></div>
-      <div class="fr"><label>Épargne cadeaux (€/mois)</label><input type="number" id="b-cadeaux" value="50" oninput="saveBudget();renderFinances()"></div>
-      <div class="fr"><label>Épargne fac (€/mois)</label><input type="number" id="b-epargne" value="80" oninput="saveBudget();renderFinances()"></div>
-    </div>
+  <!-- Taux horaire discret -->
+  <div style="display:flex;align-items:center;gap:8px;margin-bottom:12px;font-size:13px;color:var(--t2)">
+    <span>Taux horaire :</span>
+    <input type="number" id="taux" value="8.71" step=".01" style="width:80px" oninput="persist();renderFinances();renderDashboard()"> €/h
   </div>
 
   <!-- Dépenses & revenus supplémentaires -->
@@ -312,14 +303,6 @@ h2{font-family:'DM Serif Display',serif;font-size:22px;margin-bottom:2px}
   <div class="card">
     <div class="ct">Revenus par mois — <span id="chart-year"></span></div>
     <div class="bar-chart" id="bar-chart"></div>
-  </div>
-
-  <div class="card">
-    <div class="ct">Répartition budget mensuel</div>
-    <div class="donut-wrap">
-      <canvas id="donut-canvas" width="120" height="120" style="flex-shrink:0"></canvas>
-      <div class="donut-legend" id="donut-legend"></div>
-    </div>
   </div>
 
   <div class="card">
@@ -873,29 +856,7 @@ function renderFinances(){
     }
   }
 
-  // Budget
-  const vie=parseFloat(document.getElementById('b-vie')?.value||S.budget.vie||200);
-  const cad=parseFloat(document.getElementById('b-cadeaux')?.value||S.budget.cadeaux||50);
-  const ep=parseFloat(document.getElementById('b-epargne')?.value||S.budget.epargne||80);
-  const dispo=Math.max(0,monthTotal-vie-cad-ep);
-  const fb=document.getElementById('fin-budget');
-  if(fb)fb.innerHTML=`
-    <div class="row"><span class="rl">Revenu ce mois</span><span class="rv" style="color:var(--green)">${fmtMoney(monthTotal)}</span></div>
-    <div class="row"><span class="rl">Vie & loisirs</span><span class="rv" style="color:var(--red)">− ${vie} €</span></div>
-    <div class="row"><span class="rl">Épargne cadeaux</span><span class="rv" style="color:var(--red)">− ${cad} €</span></div>
-    <div class="row"><span class="rl">Épargne fac</span><span class="rv" style="color:var(--blue)">− ${ep} €</span></div>
-    <div class="row"><span class="rl" style="font-weight:600">Disponible achats</span><span class="rv" style="font-size:16px;color:${dispo>0?'var(--green)':'var(--red)'}">+${fmtMoney(dispo)}</span></div>`;
-
   renderAchats();renderDepenses();renderIncomes();
-}
-
-function saveBudget(){
-  S.budget={
-    vie:parseFloat(document.getElementById('b-vie')?.value||200),
-    cadeaux:parseFloat(document.getElementById('b-cadeaux')?.value||50),
-    epargne:parseFloat(document.getElementById('b-epargne')?.value||80),
-  };
-  persist();
 }
 
 function overridePay(id,v){const e=S.events.find(x=>x.id===id);if(e){e.pay=parseFloat(v)||0;persist();renderFinances();renderDashboard();}}
@@ -1046,29 +1007,6 @@ function renderGraphs(){
       </div>`).join('');
   }
 
-  // Donut budget
-  const canvas=document.getElementById('donut-canvas');
-  const vie=S.budget.vie||200;const cad=S.budget.cadeaux||50;const ep=S.budget.epargne||80;
-  const curM2=CURM();
-  const mTotal=S.events.filter(e=>isGardeType(e.type)&&e.start<=tod&&e.start.startsWith(curM2)).reduce((s,e)=>s+evAmt(e),0);
-  const dispo=Math.max(0,mTotal-vie-cad-ep);
-  const segments=[{label:'Vie & loisirs',val:vie,color:'#C85A2E'},{label:'Cadeaux',val:cad,color:'#9B59B6'},{label:'Épargne fac',val:ep,color:'#2563A8'},{label:'Disponible',val:dispo,color:'#2E7D5A'}];
-  const total2=segments.reduce((s,x)=>s+x.val,0)||1;
-  if(canvas){
-    const ctx=canvas.getContext('2d');
-    ctx.clearRect(0,0,120,120);
-    let angle=-Math.PI/2;
-    segments.forEach(seg=>{
-      const slice=seg.val/total2*Math.PI*2;
-      ctx.beginPath();ctx.moveTo(60,60);ctx.arc(60,60,52,angle,angle+slice);ctx.closePath();
-      ctx.fillStyle=seg.color;ctx.fill();
-      angle+=slice;
-    });
-    ctx.beginPath();ctx.arc(60,60,32,0,Math.PI*2);ctx.fillStyle=getComputedStyle(document.documentElement).getPropertyValue('--card')||'#fff';ctx.fill();
-  }
-  const dl=document.getElementById('donut-legend');
-  if(dl)dl.innerHTML=segments.map(s=>`<div class="legend-item"><span class="legend-dot" style="background:${s.color}"></span><span style="color:var(--t2)">${s.label}</span><span style="margin-left:auto;font-weight:500">${s.val} €</span></div>`).join('');
-
   // Garde types
   const gt=document.getElementById('garde-types');
   if(gt){
@@ -1131,7 +1069,7 @@ function initBudgetInputs(){
 Object.assign(window,{
   goPage,openModal,closeModal,saveSettings,
   calMove,calJump,clickDay,addFromDay,openEvModal,saveEvent,editEv,delEv,toggleEvFields,
-  setFinPeriod,overridePay,saveBudget,
+  setFinPeriod,overridePay,
   renderAchats,saveAchat,delAchat,updSaved,updPrio,
   saveDepense,delDep,saveIncome,delInc,
   renderGifts,updGift,
@@ -1139,7 +1077,6 @@ Object.assign(window,{
 
 // ===== INIT =====
 applySettings();
-initBudgetInputs();
 renderDashboard();
 renderCalendar();
 renderFinances();
