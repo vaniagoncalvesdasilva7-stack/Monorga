@@ -1,0 +1,1210 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title id="app-title">Mon Orga</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F7F4EF;--bg2:#EEEAE2;--bg3:#E5E0D5;--card:#fff;--text:#1A1814;--t2:#6B6560;--t3:#9E9890;--acc:#C85A2E;--acc2:#E8A87C;--green:#2E7D5A;--gl:#E8F5EE;--red:#C0392B;--rl:#FDECEA;--blue:#2563A8;--bl:#EBF3FC;--amber:#B8860B;--al:#FEF9E7;--bdr:rgba(26,24,20,.1);--r:14px;--rs:8px}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);min-height:100vh}
+/* NAV */
+nav{background:var(--card);border-bottom:1px solid var(--bdr);padding:0 20px;display:flex;align-items:center;position:sticky;top:0;z-index:100}
+.brand{font-family:'DM Serif Display',serif;font-size:17px;color:var(--acc);padding:14px 16px 14px 0;border-right:1px solid var(--bdr);margin-right:6px;white-space:nowrap;cursor:pointer}
+.brand:hover{opacity:.8}
+.nav-tabs{display:flex;gap:1px;overflow-x:auto;scrollbar-width:none}
+.nav-tabs::-webkit-scrollbar{display:none}
+.nt{padding:16px 14px;font-size:13px;font-weight:500;color:var(--t2);cursor:pointer;border-bottom:2px solid transparent;white-space:nowrap;transition:all .15s;background:none;border-top:none;border-left:none;border-right:none}
+.nt:hover{color:var(--text)}
+.nt.active{color:var(--acc);border-bottom-color:var(--acc)}
+/* PAGES */
+.page{display:none;padding:24px 20px;max-width:980px;margin:0 auto}
+.page.active{display:block}
+h2{font-family:'DM Serif Display',serif;font-size:24px;margin-bottom:4px}
+.psub{font-size:13px;color:var(--t2);margin-bottom:20px}
+/* CARDS */
+.card{background:var(--card);border-radius:var(--r);border:1px solid var(--bdr);padding:18px;margin-bottom:12px}
+.ct{font-size:10px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--t3);margin-bottom:12px}
+/* GRID */
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.g4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+/* METRIC */
+.metric{background:var(--bg2);border-radius:var(--rs);padding:12px 14px}
+.ml{font-size:11px;color:var(--t3);margin-bottom:3px}
+.mv{font-size:20px;font-weight:600;color:var(--text)}
+.ms{font-size:11px;color:var(--t2);margin-top:2px}
+.mv.green{color:var(--green)}.mv.red{color:var(--red)}.mv.blue{color:var(--blue)}.mv.acc{color:var(--acc)}
+/* ROWS */
+.row{display:flex;justify-content:space-between;align-items:center;padding:7px 0;border-bottom:1px solid var(--bdr);font-size:13px;gap:8px}
+.row:last-child{border-bottom:none}
+.rl{color:var(--t2);flex:1;min-width:0}
+.rv{font-weight:500;white-space:nowrap}
+/* BADGE */
+.badge{display:inline-flex;align-items:center;font-size:11px;font-weight:500;padding:2px 8px;border-radius:20px}
+.bg{background:var(--gl);color:var(--green)}.br{background:var(--rl);color:var(--red)}.bb{background:var(--bl);color:var(--blue)}.ba{background:var(--al);color:var(--amber)}.bgr{background:var(--bg2);color:var(--t2)}
+/* INPUTS */
+input[type=text],input[type=number],input[type=date],select,textarea{font-family:'DM Sans',sans-serif;font-size:13px;padding:7px 10px;border:1px solid var(--bdr);border-radius:var(--rs);background:var(--bg);color:var(--text);width:100%;outline:none;transition:border-color .15s}
+input:focus,select:focus,textarea:focus{border-color:var(--acc)}
+input[type=range]{width:100%;accent-color:var(--acc)}
+label{font-size:12px;color:var(--t2);margin-bottom:3px;display:block}
+/* BUTTONS */
+.btn{font-family:'DM Sans',sans-serif;font-size:13px;font-weight:500;padding:7px 14px;border-radius:var(--rs);cursor:pointer;border:1px solid var(--bdr);background:var(--card);color:var(--text);transition:all .15s}
+.btn:hover{background:var(--bg2)}
+.btn-acc{background:var(--acc);color:#fff;border-color:var(--acc)}.btn-acc:hover{background:#a8481e}
+.btn-sm{padding:4px 9px;font-size:12px}
+.btn-danger{background:var(--rl);color:var(--red);border-color:transparent}.btn-danger:hover{background:#fadadd}
+/* TIP */
+.tip{background:var(--gl);border-left:3px solid var(--green);border-radius:0 var(--rs) var(--rs) 0;padding:9px 13px;font-size:13px;color:#1a5c3a;margin-bottom:12px}
+.tip b{color:var(--green)}
+/* PROGRESS */
+.prog{background:var(--bg3);border-radius:4px;height:7px;overflow:hidden;margin:4px 0}
+.pf{height:100%;border-radius:4px;transition:width .4s}
+/* MODAL */
+.mo{display:none;position:fixed;inset:0;background:rgba(26,24,20,.45);z-index:200;align-items:center;justify-content:center;padding:16px}
+.mo.open{display:flex}
+.md{background:var(--card);border-radius:var(--r);padding:22px;width:100%;max-width:440px;max-height:92vh;overflow-y:auto}
+.md-title{font-family:'DM Serif Display',serif;font-size:19px;margin-bottom:14px}
+.fr{margin-bottom:10px}
+.fg{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.ma{display:flex;gap:8px;justify-content:flex-end;margin-top:14px}
+/* SECTION HEADER */
+.sh{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.st{font-size:14px;font-weight:600}
+/* TABLE */
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{text-align:left;padding:7px 5px;font-weight:600;color:var(--t2);font-size:10px;letter-spacing:.05em;border-bottom:1px solid var(--bdr)}
+td{padding:8px 5px;border-bottom:1px solid var(--bdr);vertical-align:middle}
+tr:last-child td{border-bottom:none}
+tfoot td{border-top:2px solid var(--bdr)!important;border-bottom:none!important;background:var(--bg2);font-weight:600;padding:9px 5px}
+/* CALENDAR */
+.cal-wrap{overflow-x:auto}
+.cal-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px}
+.ch{text-align:center;font-size:10px;font-weight:600;color:var(--t3);padding:4px;letter-spacing:.04em}
+.cd{min-height:64px;background:var(--bg2);border-radius:6px;padding:4px;cursor:pointer;border:1.5px solid transparent;transition:all .12s;position:relative}
+.cd:hover{border-color:var(--acc)}
+.cd.today{border-color:var(--acc2)}
+.cd.om{opacity:.3;cursor:default}
+.cd.om:hover{border-color:transparent}
+.cd.past{opacity:.7}
+.cdn{font-size:11px;font-weight:500;color:var(--t2);margin-bottom:2px}
+.cdots{display:flex;flex-wrap:wrap;gap:2px;margin-top:2px}
+.dot{width:5px;height:5px;border-radius:50%}
+.cel{font-size:9px;line-height:1.2;padding:1px 3px;border-radius:3px;margin-top:1px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.cel-gc{background:#FDEEE7;color:var(--acc)}
+.cel-gp{background:var(--al);color:var(--amber)}
+.cel-gd{background:var(--gl);color:var(--green)}
+.cel-c{background:var(--bl);color:var(--blue)}
+.cel-f{background:#EEF4E8;color:#3B6D11}
+.cel-s{background:#F3EEF8;color:#7B3FAE}
+.cel-a{background:var(--bg3);color:var(--t2)}
+/* CAL NAV */
+.cal-nav{display:flex;align-items:center;gap:8px;margin-bottom:12px;flex-wrap:wrap}
+.cal-nav-left{font-family:'DM Serif Display',serif;font-size:20px;display:flex;align-items:center;gap:10px;flex:1}
+.cal-selects{display:flex;gap:6px}
+.cal-selects select{width:auto;padding:5px 8px;font-size:13px}
+/* EARNINGS TRACKER */
+.earn-item{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid var(--bdr);font-size:13px;gap:8px}
+.earn-item:last-child{border-bottom:none}
+.earn-past{opacity:.6}
+/* GIFT */
+.gi{display:flex;align-items:center;justify-content:space-between;padding:7px 0;border-bottom:1px solid var(--bdr);gap:8px}
+.gi:last-child{border-bottom:none}
+.gav{width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:600;flex-shrink:0}
+.gbi{width:76px;padding:4px 7px;font-size:13px;border:1px solid var(--bdr);border-radius:var(--rs);background:var(--bg);color:var(--text);text-align:right}
+/* INVEST */
+.itrack{background:var(--bg3);height:6px;border-radius:3px;margin:6px 0 2px;overflow:hidden}
+.ifill{height:100%;border-radius:3px}
+@media(max-width:600px){.g3,.g4{grid-template-columns:repeat(2,minmax(0,1fr))}.cd{min-height:48px}.cel{display:none}nav{padding:0 10px}.page{padding:18px 12px}}
+</style>
+</head>
+<body>
+<nav>
+  <div class="brand" onclick="openModal('modal-settings')" title="Modifier le titre">🔥 <span id="brand-text">Mon Orga</span></div>
+  <div class="nav-tabs">
+    <button class="nt active" onclick="goPage('dashboard',this)">Tableau de bord</button>
+    <button class="nt" onclick="goPage('calendar',this)">Calendrier</button>
+    <button class="nt" onclick="goPage('earnings',this)">Revenus réels</button>
+    <button class="nt" onclick="goPage('finances',this)">Finances</button>
+    <button class="nt" onclick="goPage('gifts',this)">Cadeaux</button>
+    <button class="nt" onclick="goPage('invest',this)">Investissement</button>
+  </div>
+  <div id="sync-status" style="margin-left:auto;padding:0 12px;white-space:nowrap;flex-shrink:0"></div>
+</nav>
+
+<!-- DASHBOARD -->
+<div class="page active" id="page-dashboard">
+  <h2 id="dash-greeting">Bonjour 👋</h2>
+  <p class="psub">Ton résumé financier en temps réel</p>
+  <div class="g4" style="margin-bottom:12px" id="dash-metrics"></div>
+  <div class="g2">
+    <div class="card"><div class="ct">Prochaines gardes & événements</div><div id="dash-next"></div></div>
+    <div class="card"><div class="ct">Progression objectifs</div><div id="dash-goals"></div></div>
+  </div>
+  <div class="card"><div class="ct">Répartition budget (mois en cours)</div><div id="dash-rep"></div></div>
+</div>
+
+<!-- CALENDAR -->
+<div class="page" id="page-calendar">
+  <h2>Calendrier</h2>
+  <p class="psub">Clique sur un jour pour ajouter ou voir les événements</p>
+  <div class="card">
+    <div class="cal-nav">
+      <div class="cal-nav-left">
+        <button class="btn btn-sm" onclick="calMove(-1)">←</button>
+        <span id="cal-label"></span>
+        <button class="btn btn-sm" onclick="calMove(1)">→</button>
+      </div>
+      <div class="cal-selects">
+        <select id="cal-sel-month" onchange="calJump()" style="width:110px"></select>
+        <select id="cal-sel-year" onchange="calJump()" style="width:80px"></select>
+      </div>
+      <button class="btn btn-acc btn-sm" onclick="openEvModal(null,null)">+ Ajouter</button>
+    </div>
+    <div class="cal-wrap">
+      <div class="cal-grid" id="cal-hdr"></div>
+      <div class="cal-grid" style="margin-top:3px" id="cal-body"></div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="sh"><span class="st">Événements du mois</span></div>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:10px;font-size:12px;color:var(--t2)">
+      <span><span class="dot" style="background:var(--acc);display:inline-block"></span> Garde confirmée</span>
+      <span><span class="dot" style="background:var(--amber);display:inline-block"></span> Garde en attente</span>
+      <span><span class="dot" style="background:var(--green);display:inline-block"></span> Garde effectuée ✓</span>
+      <span><span class="dot" style="background:var(--blue);display:inline-block"></span> Cours/Exam</span>
+      <span><span class="dot" style="background:#5B8F3A;display:inline-block"></span> Formation</span>
+      <span><span class="dot" style="background:#7B3FAE;display:inline-block"></span> Sortie/Voyage</span>
+    </div>
+    <div id="cal-list"></div>
+  </div>
+</div>
+
+<!-- REVENUS RÉELS -->
+<div class="page" id="page-earnings">
+  <h2>Revenus réels</h2>
+  <p class="psub">Suivi automatique depuis le calendrier — modifiable en cas d'erreur</p>
+  <div class="g3" style="margin-bottom:12px">
+    <div class="metric"><div class="ml">Total encaissé (gardes effectuées)</div><div class="mv green" id="earn-total">0 €</div></div>
+    <div class="metric"><div class="ml">Total formations payées</div><div class="mv blue" id="earn-form">0 €</div></div>
+    <div class="metric"><div class="ml">Revenus supplémentaires</div><div class="mv acc" id="earn-extra">0 €</div></div>
+  </div>
+  <div class="card">
+    <div class="sh">
+      <span class="st">Gardes & formations effectuées</span>
+      <span style="font-size:12px;color:var(--t2)">Taux horaire de base : <input type="number" id="taux-base" value="8.71" step=".01" style="width:70px;display:inline;padding:3px 6px" oninput="refreshEarnings()"> €/h</span>
+    </div>
+    <div id="earn-list"></div>
+    <div style="margin-top:10px;font-size:12px;color:var(--t3)">💡 Les gardes et formations passées apparaissent automatiquement. Tu peux corriger le montant si besoin.</div>
+  </div>
+  <div class="card">
+    <div class="sh"><span class="st">Revenus supplémentaires</span><button class="btn btn-acc btn-sm" onclick="openModal('modal-income')">+ Ajouter</button></div>
+    <div id="income-list"></div>
+  </div>
+  <div class="card">
+    <div class="sh"><span class="st">Dépenses ponctuelles</span><button class="btn btn-acc btn-sm" onclick="openModal('modal-depense')">+ Ajouter</button></div>
+    <div id="depenses-list"></div>
+  </div>
+</div>
+
+<!-- FINANCES -->
+<div class="page" id="page-finances">
+  <h2>Finances</h2>
+  <p class="psub">Gardes posées vs acceptées, et budget mois par mois</p>
+  <div class="card">
+    <div class="ct">Paramètre global</div>
+    <div style="display:flex;align-items:center;gap:16px;flex-wrap:wrap">
+      <div style="display:flex;align-items:center;gap:8px">
+        <label style="margin:0;white-space:nowrap">Taux horaire :</label>
+        <input type="number" id="taux" value="8.71" step=".01" oninput="syncTaux();recalc()" style="width:85px">
+      </div>
+      <div style="font-size:12px;color:var(--t2)">Garde 12h = <b id="info12">—</b> · Garde 24h = <b id="info24">—</b></div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="ct">Gardes posées & acceptées par mois</div>
+    <div style="overflow-x:auto">
+      <table>
+        <thead><tr>
+          <th>MOIS</th><th style="text-align:center">GARDES POSÉES</th><th style="text-align:center">DURÉE</th>
+          <th style="text-align:center">ACCEPTÉES <span style="font-weight:400;color:var(--t3)">(≤ posées)</span></th>
+          <th style="text-align:right">REV. ESTIMÉ</th><th style="text-align:right">REV. CONFIRMÉ</th>
+        </tr></thead>
+        <tbody id="month-rows"></tbody>
+        <tfoot id="month-totals"></tfoot>
+      </table>
+    </div>
+    <div style="margin-top:8px;font-size:11px;color:var(--t3)">💡 Les gardes acceptées ne peuvent pas dépasser les gardes posées.</div>
+  </div>
+  <div class="card">
+    <div class="ct">Budget par mois</div>
+    <div style="overflow-x:auto">
+      <table>
+        <thead><tr>
+          <th>MOIS</th><th style="text-align:center">REVENU</th><th style="text-align:center">VIE / LOISIRS</th>
+          <th style="text-align:center">CADEAUX</th><th style="text-align:center">INVEST.</th>
+          <th style="text-align:center">ÉPARGNE FAC</th><th style="text-align:right">RESTE</th>
+        </tr></thead>
+        <tbody id="budget-rows"></tbody>
+        <tfoot id="budget-totals"></tfoot>
+      </table>
+    </div>
+    <div id="budget-tip" style="margin-top:10px"></div>
+  </div>
+  <div class="card">
+    <div class="sh"><span class="st">Objectifs d'achats</span><button class="btn btn-acc btn-sm" onclick="openModal('modal-achat')">+ Ajouter</button></div>
+    <div id="achats-list"></div>
+    <div id="achats-total" style="margin-top:8px;font-size:13px;font-weight:600;text-align:right"></div>
+  </div>
+</div>
+
+<!-- CADEAUX -->
+<div class="page" id="page-gifts">
+  <h2>Cadeaux</h2>
+  <p class="psub">Budget par personne — modifie directement</p>
+  <div class="tip">💡 En épargnant <span id="tip-gift">—</span> €/mois, tu couvres tous les anniversaires.</div>
+  <div class="g3" style="margin-bottom:12px">
+    <div class="metric"><div class="ml">Total annuel</div><div class="mv acc" id="gift-total">—</div></div>
+    <div class="metric"><div class="ml">Épargne recommandée</div><div class="mv green" id="gift-mois">—</div></div>
+    <div class="metric"><div class="ml">Moyenne / personne</div><div class="mv blue" id="gift-avg">—</div></div>
+  </div>
+  <div class="g2">
+    <div class="card"><div class="ct">Famille</div><div id="gift-famille"></div></div>
+    <div class="card"><div class="ct">Copain & sa famille</div><div id="gift-copain"></div></div>
+  </div>
+  <div class="card"><div class="ct">Amies</div><div id="gift-amies"></div></div>
+</div>
+
+<!-- INVEST -->
+<div class="page" id="page-invest">
+  <h2>Investissement</h2>
+  <p class="psub">Stratégie débutante et simulation long terme</p>
+  <div class="tip"><b>Ouvre un PEA maintenant !</b> Le compteur fiscal de 5 ans commence à l'ouverture, pas au premier versement. Avec Trade Republic ou Boursobank : 0 frais sur ETF programmés.</div>
+  <div class="card">
+    <div class="ct">Stratégie en 3 étapes</div>
+    <div class="row"><span class="rl">🛡 Étape 1 — Livret A (filet de sécurité)</span><span class="badge bg">Priorité 1</span></div>
+    <div style="font-size:12px;color:var(--t2);padding:5px 0 8px">Garde ~600 € sur Livret A. Taux 1,5 %, disponible immédiatement, sans risque.</div>
+    <div class="row"><span class="rl">📈 Étape 2 — Ouvrir un PEA ce mois-ci</span><span class="badge ba">Priorité 2</span></div>
+    <div style="font-size:12px;color:var(--t2);padding:5px 0 8px">Trade Republic, Boursobank ou Fortuneo. 100 € minimum. Ne pas retirer avant 5 ans.</div>
+    <div class="row"><span class="rl">🌍 Étape 3 — ETF MSCI World (CW8 ou EWLD)</span><span class="badge bb">Priorité 3</span></div>
+    <div style="font-size:12px;color:var(--t2);padding:5px 0 4px">Un seul ETF = 1 500 entreprises mondiales. Virement auto mensuel, même 50 €. ~8 %/an historique.</div>
+  </div>
+  <div class="card">
+    <div class="ct">Simulation intérêts composés</div>
+    <div style="display:flex;align-items:center;gap:12px;margin-bottom:9px">
+      <span style="font-size:13px;color:var(--t2);white-space:nowrap">Montant/mois :</span>
+      <input type="range" min="20" max="300" value="50" step="10" id="sim-amt" oninput="updateSim()">
+      <b id="sim-lbl" style="min-width:44px;text-align:right">50 €</b>
+    </div>
+    <div style="display:flex;align-items:center;gap:12px;margin-bottom:14px">
+      <span style="font-size:13px;color:var(--t2);white-space:nowrap">Durée :</span>
+      <input type="range" min="5" max="30" value="10" step="1" id="sim-yrs" oninput="updateSim()">
+      <b id="sim-yrs-lbl" style="min-width:44px;text-align:right">10 ans</b>
+    </div>
+    <div class="g3" id="sim-metrics"></div>
+    <div class="itrack"><div class="ifill" id="sim-bar" style="background:var(--green)"></div></div>
+    <div style="font-size:11px;color:var(--t3);margin-top:3px">Part des gains · Simulation à 8 %/an · Pas de garantie de performance</div>
+    <div style="margin-top:14px">
+      <div class="ct">Revolut vs PEA</div>
+      <div class="row"><span class="rl">Revolut (compte-titres)</span><span class="rv">0 frais (limité) · <b style="color:var(--red)">30 % impôt sur gains</b></span></div>
+      <div class="row"><span class="rl">PEA après 5 ans</span><span class="rv"><b style="color:var(--green)">17,2 % seulement</b> · Plafond 150 000 €</span></div>
+      <div class="row"><span class="rl">PEA Jeune (-25 ans)</span><span class="rv">Plafond 20 000 € · <b style="color:var(--blue)">Parfait pour toi</b></span></div>
+      <div class="row"><span class="rl">Conseil</span><span class="badge bg">Revolut pour apprendre + PEA pour construire</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- MODALS -->
+<div class="mo" id="modal-settings">
+  <div class="md">
+    <div class="md-title">Personnaliser</div>
+    <div class="fr"><label>Titre de l'application</label><input type="text" id="app-name-input" placeholder="Mon Orga" value="Mon Orga"></div>
+    <div class="fr"><label>Ton prénom (pour les salutations)</label><input type="text" id="prenom-input" placeholder=""></div>
+    <div class="ma"><button class="btn" onclick="closeModal('modal-settings')">Annuler</button><button class="btn btn-acc" onclick="saveSettings()">Enregistrer</button></div>
+  </div>
+</div>
+
+<div class="mo" id="modal-event">
+  <div class="md">
+    <div class="md-title" id="ev-modal-title">Ajouter un événement</div>
+    <input type="hidden" id="ev-id">
+    <div class="fr"><label>Type</label>
+      <select id="ev-type">
+        <option value="garde-confirmed">🔥 Garde confirmée</option>
+        <option value="garde-pending">⏳ Garde en attente</option>
+        <option value="garde-done">✅ Garde effectuée</option>
+        <option value="formation">🚒 Formation SPV</option>
+        <option value="cours">📚 Cours / Examen</option>
+        <option value="sortie">✈️ Sortie / Voyage</option>
+        <option value="autre">📌 Autre</option>
+      </select>
+    </div>
+    <div class="fr"><label>Titre</label><input type="text" id="ev-title" placeholder="ex : Garde nuit caserne…"></div>
+    <div class="fg">
+      <div class="fr"><label>Date début</label><input type="date" id="ev-start"></div>
+      <div class="fr"><label>Date fin (optionnel)</label><input type="date" id="ev-end"></div>
+    </div>
+    <div class="fr" id="ev-pay-row" style="display:none">
+      <label>Montant payé (€) — laisser vide pour calculer automatiquement</label>
+      <input type="number" id="ev-pay" placeholder="auto" step="0.01">
+    </div>
+    <div class="fr" id="ev-dur-row" style="display:none">
+      <label>Durée de la garde</label>
+      <select id="ev-dur"><option value="12">12h</option><option value="24" selected>24h</option></select>
+    </div>
+    <div class="fr"><label>Note (optionnel)</label><textarea id="ev-note" rows="2" style="resize:vertical"></textarea></div>
+    <div class="ma">
+      <button class="btn" onclick="closeModal('modal-event')">Annuler</button>
+      <button class="btn btn-acc" onclick="saveEvent()">Enregistrer</button>
+    </div>
+  </div>
+</div>
+
+<div class="mo" id="modal-day">
+  <div class="md">
+    <div class="md-title" id="day-modal-title">Événements du jour</div>
+    <div id="day-content"></div>
+    <div class="ma">
+      <button class="btn" onclick="closeModal('modal-day')">Fermer</button>
+      <button class="btn btn-acc" onclick="addFromDay()">+ Ajouter ici</button>
+    </div>
+  </div>
+</div>
+
+<div class="mo" id="modal-achat">
+  <div class="md">
+    <div class="md-title">Objectif d'achat</div>
+    <input type="hidden" id="achat-id">
+    <div class="fr"><label>Nom</label><input type="text" id="achat-nom" placeholder="ex : MacBook Air M5"></div>
+    <div class="fg">
+      <div class="fr"><label>Prix estimé (€)</label><input type="number" id="achat-prix" placeholder="1199"></div>
+      <div class="fr"><label>Priorité</label>
+        <select id="achat-prio">
+          <option value="high">🔴 Urgent</option>
+          <option value="med" selected>🟡 Bientôt</option>
+          <option value="low">🟢 Un jour</option>
+        </select>
+      </div>
+    </div>
+    <div class="fr"><label>Déjà économisé (€)</label><input type="number" id="achat-saved" value="0"></div>
+    <div class="ma"><button class="btn" onclick="closeModal('modal-achat')">Annuler</button><button class="btn btn-acc" onclick="saveAchat()">Enregistrer</button></div>
+  </div>
+</div>
+
+<div class="mo" id="modal-depense">
+  <div class="md">
+    <div class="md-title">Dépense ponctuelle</div>
+    <div class="fr"><label>Description</label><input type="text" id="dep-nom" placeholder="ex : Chaussons escalade"></div>
+    <div class="fg">
+      <div class="fr"><label>Montant (€)</label><input type="number" id="dep-montant" placeholder="80"></div>
+      <div class="fr"><label>Date</label><input type="date" id="dep-date"></div>
+    </div>
+    <div class="ma"><button class="btn" onclick="closeModal('modal-depense')">Annuler</button><button class="btn btn-acc" onclick="saveDepense()">Enregistrer</button></div>
+  </div>
+</div>
+
+<div class="mo" id="modal-income">
+  <div class="md">
+    <div class="md-title">Revenu supplémentaire</div>
+    <div class="fr"><label>Description</label><input type="text" id="inc-nom" placeholder="ex : Vente en ligne"></div>
+    <div class="fg">
+      <div class="fr"><label>Montant (€)</label><input type="number" id="inc-montant" placeholder="100"></div>
+      <div class="fr"><label>Date</label><input type="date" id="inc-date"></div>
+    </div>
+    <div class="ma"><button class="btn" onclick="closeModal('modal-income')">Annuler</button><button class="btn btn-acc" onclick="saveIncome()">Enregistrer</button></div>
+  </div>
+</div>
+
+<script type="module">
+// =========== FIREBASE ===========
+import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js';
+import { getFirestore, doc, onSnapshot, setDoc, getDoc }
+  from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js';
+
+const firebaseConfig = {
+  apiKey: "AIzaSyCCoST-5zM6miPgGnywTQOztm7ocHOhG08",
+  authDomain: "mon-orga-4fdf9.firebaseapp.com",
+  projectId: "mon-orga-4fdf9",
+  storageBucket: "mon-orga-4fdf9.firebasestorage.app",
+  messagingSenderId: "962328967911",
+  appId: "1:962328967911:web:7a9268cba2b531b609c042"
+};
+
+const fbApp = initializeApp(firebaseConfig);
+const db    = getFirestore(fbApp);
+const DOC   = doc(db, 'orga', 'main');
+
+// Sync status indicator
+function setSyncStatus(status) {
+  // status: 'synced' | 'saving' | 'offline' | 'loading'
+  const el = document.getElementById('sync-status');
+  if (!el) return;
+  const cfg = {
+    synced:  {icon:'☁️', text:'Synchronisé',  color:'var(--green)'},
+    saving:  {icon:'⏳', text:'Sauvegarde…',  color:'var(--amber)'},
+    offline: {icon:'📴', text:'Hors ligne',    color:'var(--red)'},
+    loading: {icon:'⏳', text:'Chargement…',  color:'var(--t2)'},
+  };
+  const c = cfg[status] || cfg.synced;
+  el.innerHTML = `<span style="color:${c.color};font-size:12px">${c.icon} ${c.text}</span>`;
+}
+
+// =========== DEFAULTS ===========
+const DEFAULTS = {
+  events: [],
+  achats: [
+    {id:1,nom:'MacBook Air M5 13"',prix:1199,saved:0,prio:'high'},
+    {id:2,nom:'Permis de conduire',prix:1500,saved:0,prio:'high'},
+    {id:3,nom:'Lunettes (vue + soleil)',prix:300,saved:0,prio:'high'},
+    {id:4,nom:'Apple Watch (remplacement)',prix:400,saved:0,prio:'med'},
+    {id:5,nom:'Insta360',prix:400,saved:0,prio:'med'},
+    {id:6,nom:'Sac à dos Cabaia',prix:90,saved:0,prio:'low'},
+    {id:7,nom:'Souris ordinateur',prix:40,saved:0,prio:'low'},
+    {id:8,nom:'Baudrier escalade',prix:60,saved:0,prio:'low'},
+    {id:9,nom:'Chaussons escalade',prix:80,saved:0,prio:'low'},
+  ],
+  depenses: [],
+  incomes:  [],
+  gifts: [
+    {id:'mere',name:'Maman',group:'famille',emoji:'👩',budget:35,color:'#E8A87C'},
+    {id:'pere',name:'Papa',group:'famille',emoji:'👨',budget:25,color:'#A8D8A8'},
+    {id:'petite-soeur',name:'Petite sœur',group:'famille',emoji:'👧',budget:40,color:'#B8D4F0'},
+    {id:'grande-soeur',name:'Grande sœur',group:'famille',emoji:'👩',budget:25,color:'#F0B8D4'},
+    {id:'mari-soeur',name:'Son mari',group:'famille',emoji:'👨',budget:20,color:'#D4C8F0'},
+    {id:'tante',name:'Tante',group:'famille',emoji:'👩‍🦳',budget:15,color:'#F0E8B8'},
+    {id:'oncle',name:'Oncle',group:'famille',emoji:'👨‍🦳',budget:15,color:'#C8E8D4'},
+    {id:'copain',name:'Copain 💑',group:'copain',emoji:'💑',budget:60,color:'#F0B8C8'},
+    {id:'mere-copain',name:'Mère copain',group:'copain',emoji:'👩',budget:20,color:'#E8D4C8'},
+    {id:'pere-copain',name:'Père copain',group:'copain',emoji:'👨',budget:20,color:'#C8D8E8'},
+    {id:'frere-copain',name:'Frère copain',group:'copain',emoji:'🧑',budget:15,color:'#D4E8C8'},
+    {id:'catia',name:'Catia',group:'amies',emoji:'👯',budget:20,color:'#F0D4E8'},
+    {id:'sarah',name:'Sarah',group:'amies',emoji:'👯',budget:20,color:'#D4F0E8'},
+    {id:'gaia',name:'Gaïa',group:'amies',emoji:'👯',budget:20,color:'#E8D4F0'},
+    {id:'leeloo',name:'Leeloo',group:'amies',emoji:'👯',budget:20,color:'#F0E8D4'},
+  ],
+  months: [
+    {key:'2025-05',label:'Mai 2025',gardes:12,dur:24,acceptees:12,vie:200,cadeaux:50,invest:50,epargne:80},
+    {key:'2025-06',label:'Juin 2025',gardes:13,dur:24,acceptees:13,vie:200,cadeaux:50,invest:50,epargne:80},
+    {key:'2025-07',label:'Juillet 2025',gardes:13,dur:24,acceptees:13,vie:200,cadeaux:50,invest:50,epargne:80},
+    {key:'2025-08',label:'Août 2025',gardes:13,dur:24,acceptees:13,vie:200,cadeaux:50,invest:50,epargne:80},
+    {key:'2025-09',label:'Septembre 2025',gardes:4,dur:24,acceptees:4,vie:200,cadeaux:50,invest:50,epargne:80},
+    {key:'2025-10',label:'Octobre 2025',gardes:4,dur:24,acceptees:4,vie:200,cadeaux:50,invest:50,epargne:80},
+    {key:'2025-11',label:'Novembre 2025',gardes:4,dur:24,acceptees:4,vie:200,cadeaux:50,invest:50,epargne:80},
+    {key:'2025-12',label:'Décembre 2025',gardes:4,dur:24,acceptees:4,vie:200,cadeaux:50,invest:50,epargne:80},
+  ],
+  settings: {appName:'Mon Orga', prenom:''},
+};
+
+// =========== STATE ===========
+// Local cache — always reads from here, writes go to Firestore
+const S = {
+  ...JSON.parse(JSON.stringify(DEFAULTS)),  // deep clone defaults
+  calYear: new Date().getFullYear(),
+  calMonth: new Date().getMonth(),
+  selDay: null,
+};
+
+// Debounce timer for persist
+let _saveTimer = null;
+
+async function persist() {
+  setSyncStatus('saving');
+  clearTimeout(_saveTimer);
+  _saveTimer = setTimeout(async () => {
+    try {
+      await setDoc(DOC, {
+        events:   S.events,
+        achats:   S.achats,
+        depenses: S.depenses,
+        incomes:  S.incomes,
+        gifts:    S.gifts,
+        months:   S.months,
+        settings: S.settings,
+        updatedAt: Date.now(),
+      });
+      // Also keep localStorage as offline fallback
+      localStorage.setItem('bud_offline', JSON.stringify({
+        events:S.events, achats:S.achats, depenses:S.depenses,
+        incomes:S.incomes, gifts:S.gifts, months:S.months, settings:S.settings
+      }));
+      setSyncStatus('synced');
+    } catch(e) {
+      console.warn('Firestore write failed, saved locally', e);
+      setSyncStatus('offline');
+    }
+  }, 600); // debounce 600ms — avoid hammering on slider changes
+}
+
+// =========== INIT: LOAD FROM FIRESTORE ===========
+setSyncStatus('loading');
+try {
+  const snap = await getDoc(DOC);
+  if (snap.exists()) {
+    const d = snap.data();
+    if (d.events)   S.events   = d.events;
+    if (d.achats)   S.achats   = d.achats;
+    if (d.depenses) S.depenses = d.depenses;
+    if (d.incomes)  S.incomes  = d.incomes;
+    if (d.gifts)    S.gifts    = d.gifts;
+    if (d.months)   S.months   = d.months;
+    if (d.settings) S.settings = d.settings;
+  } else {
+    // First launch — push defaults to Firestore
+    await setDoc(DOC, { ...DEFAULTS, updatedAt: Date.now() });
+  }
+  setSyncStatus('synced');
+} catch(e) {
+  console.warn('Firestore load failed, using local fallback', e);
+  // Load from localStorage offline cache if available
+  const offline = localStorage.getItem('bud_offline');
+  if (offline) {
+    const d = JSON.parse(offline);
+    if (d.events)   S.events   = d.events;
+    if (d.achats)   S.achats   = d.achats;
+    if (d.depenses) S.depenses = d.depenses;
+    if (d.incomes)  S.incomes  = d.incomes;
+    if (d.gifts)    S.gifts    = d.gifts;
+    if (d.months)   S.months   = d.months;
+    if (d.settings) S.settings = d.settings;
+  }
+  setSyncStatus('offline');
+}
+
+// Real-time listener — updates app instantly when another device saves
+onSnapshot(DOC, (snap) => {
+  if (!snap.exists()) return;
+  const d = snap.data();
+  // Only update if change came from another device (skip own writes)
+  if (d.updatedAt && Math.abs(d.updatedAt - Date.now()) < 2000) return;
+  if (d.events)   S.events   = d.events;
+  if (d.achats)   S.achats   = d.achats;
+  if (d.depenses) S.depenses = d.depenses;
+  if (d.incomes)  S.incomes  = d.incomes;
+  if (d.gifts)    S.gifts    = d.gifts;
+  if (d.months)   S.months   = d.months;
+  if (d.settings) S.settings = d.settings;
+  // Refresh current visible page
+  const activePage = document.querySelector('.page.active')?.id?.replace('page-','');
+  if (activePage === 'dashboard') renderDashboard();
+  if (activePage === 'calendar')  renderCalendar();
+  if (activePage === 'earnings')  refreshEarnings();
+  if (activePage === 'finances')  recalc();
+  if (activePage === 'gifts')     renderGifts();
+  setSyncStatus('synced');
+}, () => setSyncStatus('offline'));
+
+// =========== NAV ===========
+function goPage(id, el) {
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.nt').forEach(t=>t.classList.remove('active'));
+  document.getElementById('page-'+id).classList.add('active');
+  if(el) el.classList.add('active');
+  if(id==='dashboard') renderDashboard();
+  if(id==='calendar')  renderCalendar();
+  if(id==='earnings')  refreshEarnings();
+  if(id==='finances')  recalc();
+  if(id==='gifts')     renderGifts();
+  if(id==='invest')    updateSim();
+}
+
+// =========== SETTINGS ===========
+function applySettings() {
+  const n = S.settings.appName || 'Mon Orga';
+  document.getElementById('brand-text').textContent = n;
+  document.getElementById('app-title').textContent = n;
+  const p = S.settings.prenom;
+  const hour = new Date().getHours();
+  const greet = hour < 12 ? 'Bonjour' : hour < 18 ? 'Bon après-midi' : 'Bonsoir';
+  document.getElementById('dash-greeting').textContent = greet + (p ? ' '+p : '') + ' 👋';
+}
+function saveSettings() {
+  S.settings.appName = document.getElementById('app-name-input').value.trim() || 'Mon Orga';
+  S.settings.prenom  = document.getElementById('prenom-input').value.trim();
+  persist(); applySettings(); closeModal('modal-settings');
+}
+
+// =========== CALENDAR ===========
+const MNAMES = ['Janvier','Février','Mars','Avril','Mai','Juin','Juillet','Août','Septembre','Octobre','Novembre','Décembre'];
+const DNAMES  = ['Lun','Mar','Mer','Jeu','Ven','Sam','Dim'];
+
+function buildCalSelects() {
+  const sm = document.getElementById('cal-sel-month');
+  const sy = document.getElementById('cal-sel-year');
+  sm.innerHTML = MNAMES.map((m,i)=>`<option value="${i}" ${i===S.calMonth?'selected':''}>${m}</option>`).join('');
+  sy.innerHTML = '';
+  for(let y=2024;y<=2030;y++) sy.innerHTML += `<option value="${y}" ${y===S.calYear?'selected':''}>${y}</option>`;
+}
+
+function calJump() {
+  S.calMonth = parseInt(document.getElementById('cal-sel-month').value);
+  S.calYear  = parseInt(document.getElementById('cal-sel-year').value);
+  renderCalendar();
+}
+function calMove(d) {
+  S.calMonth += d;
+  if(S.calMonth<0){S.calMonth=11;S.calYear--;}
+  if(S.calMonth>11){S.calMonth=0;S.calYear++;}
+  renderCalendar();
+}
+
+const TYPE_META = {
+  'garde-confirmed': {label:'Garde confirmée',     dot:getComputedStyle(document.documentElement).getPropertyValue('--acc').trim()||'#C85A2E', celCls:'cel-gc'},
+  'garde-pending':   {label:'Garde en attente',    dot:'#B8860B', celCls:'cel-gp'},
+  'garde-done':      {label:'Garde effectuée ✓',   dot:'#2E7D5A', celCls:'cel-gd'},
+  'formation':       {label:'Formation SPV',        dot:'#5B8F3A', celCls:'cel-f'},
+  'cours':           {label:'Cours / Examen',       dot:'#2563A8', celCls:'cel-c'},
+  'sortie':          {label:'Sortie / Voyage',      dot:'#7B3FAE', celCls:'cel-s'},
+  'autre':           {label:'Autre',                dot:'#9E9890', celCls:'cel-a'},
+};
+
+function evOnDate(dateStr) {
+  return S.events.filter(e => e.start <= dateStr && (e.end||e.start) >= dateStr);
+}
+
+function renderCalendar() {
+  buildCalSelects();
+  document.getElementById('cal-label').textContent = MNAMES[S.calMonth] + ' ' + S.calYear;
+
+  const hdr = document.getElementById('cal-hdr');
+  hdr.innerHTML = DNAMES.map(d=>`<div class="ch">${d}</div>`).join('');
+
+  const first = new Date(S.calYear, S.calMonth, 1);
+  const last  = new Date(S.calYear, S.calMonth+1, 0);
+  const todayStr = new Date().toISOString().slice(0,10);
+  const startDow = (first.getDay()+6)%7;
+  const body = document.getElementById('cal-body');
+  let html = '';
+
+  // Leading days
+  for(let i=0;i<startDow;i++){
+    const d = new Date(S.calYear, S.calMonth, 1-startDow+i);
+    html += `<div class="cd om"><span class="cdn">${d.getDate()}</span></div>`;
+  }
+
+  for(let d=1;d<=last.getDate();d++){
+    const ds = `${S.calYear}-${String(S.calMonth+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
+    const evs = evOnDate(ds);
+    const isPast = ds < todayStr;
+    const isToday = ds === todayStr;
+    const dots = evs.map(e=>{
+      const m = TYPE_META[e.type]||TYPE_META['autre'];
+      return `<span class="dot" style="background:${m.dot}"></span>`;
+    }).join('');
+    const labels = evs.slice(0,2).map(e=>{
+      const m = TYPE_META[e.type]||TYPE_META['autre'];
+      const t = e.title.length>11 ? e.title.slice(0,11)+'…' : e.title;
+      return `<div class="cel ${m.celCls}">${t}</div>`;
+    }).join('');
+    html += `<div class="cd ${isToday?'today':''} ${isPast?'past':''}" onclick="clickDay('${ds}')">
+      <span class="cdn">${d}</span>
+      <div class="cdots">${dots}</div>${labels}
+    </div>`;
+  }
+
+  // Trailing
+  const endDow = (last.getDay()+6)%7;
+  for(let i=1;i<7-endDow&&endDow!==6;i++) html += `<div class="cd om"><span class="cdn">${i}</span></div>`;
+  body.innerHTML = html;
+
+  // Event list
+  const mStr = `${S.calYear}-${String(S.calMonth+1).padStart(2,'0')}`;
+  const monthEvs = S.events.filter(e=>e.start.startsWith(mStr)||(e.end||'').startsWith(mStr))
+    .sort((a,b)=>a.start.localeCompare(b.start));
+  const list = document.getElementById('cal-list');
+  if(!monthEvs.length){ list.innerHTML='<p style="font-size:13px;color:var(--t3)">Aucun événement ce mois-ci.</p>'; return; }
+  list.innerHTML = monthEvs.map(e=>{
+    const m = TYPE_META[e.type]||TYPE_META['autre'];
+    const ds = new Date(e.start+'T12:00').toLocaleDateString('fr-FR',{day:'numeric',month:'short'});
+    const de = e.end&&e.end!==e.start ? ' → '+new Date(e.end+'T12:00').toLocaleDateString('fr-FR',{day:'numeric',month:'short'}) : '';
+    const pay = e.pay ? ` · <b style="color:var(--green)">${e.pay} €</b>` : '';
+    return `<div class="row">
+      <span class="rl"><span class="dot" style="background:${m.dot};display:inline-block;margin-right:5px"></span>
+        <b>${ds}${de}</b> — ${e.title}${pay}${e.note?'<br><small style="color:var(--t3)">'+e.note+'</small>':''}
+      </span>
+      <div style="display:flex;gap:6px;flex-shrink:0">
+        <button class="btn btn-sm" onclick="editEv(${e.id})">✏️</button>
+        <button class="btn btn-danger btn-sm" onclick="delEv(${e.id})">✕</button>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function clickDay(ds) {
+  S.selDay = ds;
+  const evs = evOnDate(ds);
+  const d = new Date(ds+'T12:00');
+  document.getElementById('day-modal-title').textContent = d.toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+  document.getElementById('day-content').innerHTML = evs.length
+    ? evs.map(e=>{
+        const m = TYPE_META[e.type]||TYPE_META['autre'];
+        const pay = e.pay ? ` — <b style="color:var(--green)">${e.pay} €</b>` : '';
+        return `<div class="row">
+          <span class="rl">${m.label} — <b>${e.title}</b>${pay}${e.note?'<br><small style="color:var(--t3)">'+e.note+'</small>':''}</span>
+          <div style="display:flex;gap:6px;flex-shrink:0">
+            <button class="btn btn-sm" onclick="closeModal('modal-day');editEv(${e.id})">✏️</button>
+            <button class="btn btn-danger btn-sm" onclick="delEv(${e.id});clickDay('${ds}')">✕</button>
+          </div>
+        </div>`;
+      }).join('')
+    : '<p style="font-size:13px;color:var(--t3);margin-bottom:8px">Aucun événement ce jour.</p>';
+  openModal('modal-day');
+}
+
+function addFromDay() { closeModal('modal-day'); openEvModal(null, S.selDay); }
+
+function openEvModal(id, prefillDate) {
+  const ev = id ? S.events.find(e=>e.id===id) : null;
+  document.getElementById('ev-modal-title').textContent = ev ? 'Modifier l\'événement' : 'Ajouter un événement';
+  document.getElementById('ev-id').value = ev ? ev.id : '';
+  document.getElementById('ev-type').value = ev ? ev.type : 'garde-confirmed';
+  document.getElementById('ev-title').value = ev ? ev.title : '';
+  document.getElementById('ev-start').value = ev ? ev.start : (prefillDate||'');
+  document.getElementById('ev-end').value = ev ? (ev.end||'') : (prefillDate||'');
+  document.getElementById('ev-pay').value = ev ? (ev.pay||'') : '';
+  document.getElementById('ev-dur').value = ev ? (ev.dur||24) : 24;
+  document.getElementById('ev-note').value = ev ? (ev.note||'') : '';
+  toggleEvFields();
+  openModal('modal-event');
+}
+
+function toggleEvFields() {
+  const t = document.getElementById('ev-type').value;
+  const payRow = document.getElementById('ev-pay-row');
+  const durRow = document.getElementById('ev-dur-row');
+  const showPay = t==='garde-done'||t==='formation';
+  const showDur = t==='garde-done'||t==='garde-confirmed'||t==='garde-pending';
+  payRow.style.display = showPay ? '' : 'none';
+  durRow.style.display = showDur ? '' : 'none';
+}
+document.getElementById('ev-type').addEventListener('change', toggleEvFields);
+
+function saveEvent() {
+  const type  = document.getElementById('ev-type').value;
+  const title = document.getElementById('ev-title').value.trim();
+  const start = document.getElementById('ev-start').value;
+  const end   = document.getElementById('ev-end').value || start;
+  const pay   = parseFloat(document.getElementById('ev-pay').value) || null;
+  const dur   = parseInt(document.getElementById('ev-dur').value) || 24;
+  const note  = document.getElementById('ev-note').value.trim();
+  if(!title||!start) return;
+
+  const eid = document.getElementById('ev-id').value;
+  if(eid) {
+    const e = S.events.find(x=>x.id==eid);
+    if(e) Object.assign(e, {type,title,start,end,pay,dur,note});
+  } else {
+    S.events.push({id:Date.now(),type,title,start,end,pay,dur,note});
+  }
+  persist(); closeModal('modal-event');
+  document.getElementById('ev-id').value='';
+  renderCalendar(); refreshEarnings(); renderDashboard();
+}
+
+function editEv(id) { openEvModal(id, null); }
+function delEv(id) {
+  S.events = S.events.filter(e=>e.id!==id);
+  persist(); renderCalendar(); refreshEarnings(); renderDashboard();
+}
+
+// =========== EARNINGS (revenus réels) ===========
+function getTaux() { return parseFloat(document.getElementById('taux-base')?.value || document.getElementById('taux')?.value || 8.71); }
+function syncTaux() {
+  const v = document.getElementById('taux')?.value;
+  const tb = document.getElementById('taux-base');
+  if(tb&&v) tb.value = v;
+}
+
+function refreshEarnings() {
+  const taux = getTaux();
+  const today = new Date().toISOString().slice(0,10);
+
+  // Past gardes (done, confirmed-past, pending-past) and formations
+  const earnEvs = S.events.filter(e => {
+    if(e.start > today) return false;
+    return e.type==='garde-done' || e.type==='garde-confirmed' || e.type==='garde-pending' || e.type==='formation';
+  }).sort((a,b)=>b.start.localeCompare(a.start));
+
+  let totalGardes = 0, totalForm = 0;
+  const el = document.getElementById('earn-list');
+  if(!el) return;
+
+  el.innerHTML = earnEvs.map(e=>{
+    const isForm = e.type==='formation';
+    const isDone = e.type==='garde-done';
+    // Auto-compute: done garde uses dur, else 24h default; formation uses pay or 0
+    let autoAmt = 0;
+    if(isForm) autoAmt = e.pay || 0;
+    else autoAmt = e.pay || Math.round((e.dur||24) * taux);
+    if(isForm) totalForm += autoAmt;
+    else totalGardes += autoAmt;
+
+    const ds = new Date(e.start+'T12:00').toLocaleDateString('fr-FR',{day:'numeric',month:'short',year:'numeric'});
+    const typeLabel = TYPE_META[e.type]?.label || e.type;
+    const statusColor = isDone ? 'var(--green)' : isForm ? 'var(--blue)' : 'var(--amber)';
+    const confirmed = e.type==='garde-done'||isForm ? true : false;
+    return `<div class="earn-item">
+      <div>
+        <div style="font-size:13px;font-weight:500">${e.title}</div>
+        <div style="font-size:11px;color:var(--t2)">${ds} · <span style="color:${statusColor}">${typeLabel}</span>${!isForm?' · '+(e.dur||24)+'h':''}</div>
+      </div>
+      <div style="display:flex;align-items:center;gap:8px">
+        <input type="number" value="${autoAmt}" style="width:80px;text-align:right;padding:4px 7px;font-size:13px"
+          onchange="overridePay(${e.id},this.value)" title="Modifier le montant">
+        <span style="font-size:11px;color:var(--t2)">€</span>
+        ${!confirmed ? '<span class="badge ba" style="font-size:10px">En attente</span>' : '<span class="badge bg" style="font-size:10px">Payé</span>'}
+      </div>
+    </div>`;
+  }).join('') || '<p style="font-size:13px;color:var(--t3)">Aucune garde ou formation passée pour l\'instant.</p>';
+
+  // Extras
+  const extraTotal = S.incomes.reduce((s,i)=>s+i.montant,0);
+  document.getElementById('earn-total').textContent = totalGardes.toLocaleString('fr-FR') + ' €';
+  document.getElementById('earn-form').textContent  = totalForm.toLocaleString('fr-FR') + ' €';
+  document.getElementById('earn-extra').textContent = extraTotal.toLocaleString('fr-FR') + ' €';
+  renderIncomes(); renderDepenses(); renderDashboard();
+}
+
+function overridePay(id, val) {
+  const e = S.events.find(x=>x.id===id);
+  if(e) { e.pay = parseFloat(val)||0; persist(); refreshEarnings(); }
+}
+
+// =========== DEPENSES / INCOMES ===========
+function renderDepenses() {
+  const el = document.getElementById('depenses-list');
+  if(!el) return;
+  if(!S.depenses.length){el.innerHTML='<p style="font-size:13px;color:var(--t3)">Aucune dépense.</p>';return;}
+  el.innerHTML = S.depenses.map(d=>`
+    <div class="row">
+      <span class="rl">${d.date?new Date(d.date+'T12:00').toLocaleDateString('fr-FR',{day:'numeric',month:'short'}):''} — ${d.nom}</span>
+      <div style="display:flex;gap:7px;align-items:center">
+        <span class="rv red" style="color:var(--red)">− ${d.montant} €</span>
+        <button class="btn btn-danger btn-sm" onclick="delDep(${d.id})">✕</button>
+      </div>
+    </div>`).join('');
+}
+function saveDepense() {
+  const nom=document.getElementById('dep-nom').value.trim();
+  const montant=parseFloat(document.getElementById('dep-montant').value)||0;
+  const date=document.getElementById('dep-date').value;
+  if(!nom) return;
+  S.depenses.push({id:Date.now(),nom,montant,date});
+  persist(); closeModal('modal-depense'); renderDepenses();
+}
+function delDep(id){S.depenses=S.depenses.filter(d=>d.id!==id);persist();renderDepenses();}
+
+function renderIncomes() {
+  const el = document.getElementById('income-list');
+  if(!el) return;
+  if(!S.incomes.length){el.innerHTML='<p style="font-size:13px;color:var(--t3)">Aucun revenu supplémentaire.</p>';return;}
+  el.innerHTML = S.incomes.map(i=>`
+    <div class="row">
+      <span class="rl">${i.date?new Date(i.date+'T12:00').toLocaleDateString('fr-FR',{day:'numeric',month:'short'}):''} — ${i.nom}</span>
+      <div style="display:flex;gap:7px;align-items:center">
+        <span class="rv" style="color:var(--green)">+ ${i.montant} €</span>
+        <button class="btn btn-danger btn-sm" onclick="delInc(${i.id})">✕</button>
+      </div>
+    </div>`).join('');
+}
+function saveIncome() {
+  const nom=document.getElementById('inc-nom').value.trim();
+  const montant=parseFloat(document.getElementById('inc-montant').value)||0;
+  const date=document.getElementById('inc-date').value;
+  if(!nom) return;
+  S.incomes.push({id:Date.now(),nom,montant,date});
+  persist(); closeModal('modal-income'); renderIncomes(); refreshEarnings();
+}
+function delInc(id){S.incomes=S.incomes.filter(i=>i.id!==id);persist();renderIncomes();refreshEarnings();}
+
+// =========== FINANCES ===========
+function recalc() {
+  const taux = parseFloat(document.getElementById('taux')?.value||8.71);
+  const i12 = document.getElementById('info12');
+  const i24 = document.getElementById('info24');
+  if(i12) i12.textContent = Math.round(taux*12)+'€';
+  if(i24) i24.textContent = Math.round(taux*24)+'€';
+  syncTaux();
+
+  const tbody=document.getElementById('month-rows');
+  const tfoot=document.getElementById('month-totals');
+  if(!tbody) { renderAchats(); renderDashboard(); return; }
+
+  let tg=0,ta=0,te=0,tc=0;
+  tbody.innerHTML = S.months.map((m,i)=>{
+    const est  = Math.round(m.gardes   * m.dur * taux);
+    const conf = Math.round(m.acceptees* m.dur * taux);
+    tg+=m.gardes; ta+=m.acceptees; te+=est; tc+=conf;
+    const pct = m.gardes>0?Math.round(m.acceptees/m.gardes*100):100;
+    const bc  = pct>=80?'var(--green)':pct>=50?'var(--amber)':'var(--red)';
+    return `<tr>
+      <td style="font-weight:500;white-space:nowrap">${m.label}</td>
+      <td style="text-align:center">
+        <input type="number" min="0" max="31" value="${m.gardes}" style="width:50px;text-align:center;padding:3px 5px"
+          oninput="updMonth(${i},'gardes',this.value)">
+      </td>
+      <td style="text-align:center">
+        <select style="padding:3px 5px;font-size:12px;width:auto" onchange="updMonth(${i},'dur',this.value)">
+          <option value="12" ${m.dur==12?'selected':''}>12h</option>
+          <option value="24" ${m.dur==24?'selected':''}>24h</option>
+        </select>
+      </td>
+      <td style="text-align:center">
+        <div style="display:flex;align-items:center;gap:5px;justify-content:center">
+          <input type="number" min="0" max="${m.gardes}" value="${m.acceptees}" style="width:50px;text-align:center;padding:3px 5px"
+            oninput="updMonth(${i},'acceptees',this.value)" id="acc-${i}">
+          <div>
+            <div style="background:var(--bg3);height:4px;width:32px;border-radius:2px;overflow:hidden">
+              <div style="width:${pct}%;height:100%;background:${bc};border-radius:2px"></div>
+            </div>
+            <div style="font-size:10px;color:var(--t3);text-align:center">${pct}%</div>
+          </div>
+        </div>
+      </td>
+      <td style="text-align:right;color:var(--t2)">${est.toLocaleString('fr-FR')} €</td>
+      <td style="text-align:right;font-weight:600;color:var(--green)">${conf.toLocaleString('fr-FR')} €</td>
+    </tr>`;
+  }).join('');
+  tfoot.innerHTML=`<tr><td>Total</td><td style="text-align:center">${tg} posées</td><td></td><td style="text-align:center">${ta} acceptées</td><td style="text-align:right;color:var(--t2)">${te.toLocaleString('fr-FR')} €</td><td style="text-align:right;color:var(--green)">${tc.toLocaleString('fr-FR')} €</td></tr>`;
+
+  // Budget table
+  const bb=document.getElementById('budget-rows');
+  const bf=document.getElementById('budget-totals');
+  let bR=0,bV=0,bC=0,bI=0,bE=0,bRe=0;
+  bb.innerHTML = S.months.map((m,i)=>{
+    const rev=Math.round(m.acceptees*m.dur*taux);
+    const reste=rev-m.vie-m.cadeaux-m.invest-m.epargne;
+    bR+=rev;bV+=m.vie;bC+=m.cadeaux;bI+=m.invest;bE+=m.epargne;bRe+=reste;
+    const rc=reste>=0?'var(--green)':'var(--red)';
+    const inp = (field,val,w=65) =>
+      `<input type="number" min="0" value="${val}" style="width:${w}px;text-align:center;padding:3px 5px"
+        oninput="updMonth(${i},'${field}',this.value)">`;
+    return `<tr>
+      <td style="font-weight:500;white-space:nowrap">${m.label}</td>
+      <td style="text-align:center;color:var(--blue);font-weight:500">${rev.toLocaleString('fr-FR')} €</td>
+      <td style="text-align:center">${inp('vie',m.vie,68)}</td>
+      <td style="text-align:center">${inp('cadeaux',m.cadeaux,58)}</td>
+      <td style="text-align:center">${inp('invest',m.invest,58)}</td>
+      <td style="text-align:center">${inp('epargne',m.epargne,58)}</td>
+      <td style="text-align:right;font-weight:600;color:${rc}">${reste>=0?'+':''}${reste.toLocaleString('fr-FR')} €</td>
+    </tr>`;
+  }).join('');
+  bf.innerHTML=`<tr><td>Total</td><td style="text-align:center;color:var(--blue)">${bR.toLocaleString('fr-FR')} €</td><td style="text-align:center;color:var(--red)">−${bV.toLocaleString('fr-FR')} €</td><td style="text-align:center;color:var(--red)">−${bC.toLocaleString('fr-FR')} €</td><td style="text-align:center;color:var(--green)">+${bI.toLocaleString('fr-FR')} €</td><td style="text-align:center;color:var(--green)">+${bE.toLocaleString('fr-FR')} €</td><td style="text-align:right;font-size:15px;color:${bRe>=0?'var(--green)':'var(--red)'}">${bRe>=0?'+':''}${bRe.toLocaleString('fr-FR')} €</td></tr>`;
+
+  const tip=document.getElementById('budget-tip');
+  if(tip) tip.innerHTML=`<div class="tip" style="margin:0">💰 Sur toute la période : <b>${bR.toLocaleString('fr-FR')} €</b> de revenus · <b>${bI.toLocaleString('fr-FR')} €</b> en PEA · <b>${bE.toLocaleString('fr-FR')} €</b> épargnés · <b style="color:${bRe>=0?'var(--green)':'var(--red)'}">${bRe>=0?'+':''}${bRe.toLocaleString('fr-FR')} €</b> disponibles</div>`;
+
+  renderAchats(); renderDashboard();
+}
+
+function updMonth(i, field, val) {
+  let v = field==='dur' ? parseInt(val) : parseFloat(val)||0;
+  if(field==='acceptees') v = Math.min(v, S.months[i].gardes);
+  S.months[i][field] = v;
+  // Clamp acceptees input visually
+  const accInput = document.getElementById('acc-'+i);
+  if(accInput && field==='gardes') {
+    accInput.max = v;
+    if(S.months[i].acceptees > v) { S.months[i].acceptees = v; accInput.value = v; }
+  }
+  localStorage.setItem('bud_months', JSON.stringify(S.months));
+  recalc();
+}
+
+// =========== ACHATS ===========
+function renderAchats() {
+  const el = document.getElementById('achats-list');
+  if(!el) return;
+  const pm = {high:['br','🔴 Urgent'],med:['ba','🟡 Bientôt'],low:['bg','🟢 Un jour']};
+  let total=0;
+  el.innerHTML = S.achats.map(a=>{
+    total+=a.prix;
+    const pct=Math.min(100,Math.round(a.saved/a.prix*100));
+    const [bc,bl]=pm[a.prio]||['bgr','—'];
+    return `<div style="padding:8px 0;border-bottom:1px solid var(--bdr)">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:3px;gap:8px">
+        <span style="font-size:13px;font-weight:500">${a.nom}</span>
+        <div style="display:flex;align-items:center;gap:7px;flex-shrink:0">
+          <select style="width:auto;padding:2px 6px;font-size:11px" onchange="updPrio(${a.id},this.value)">
+            <option value="high" ${a.prio==='high'?'selected':''}>🔴 Urgent</option>
+            <option value="med"  ${a.prio==='med' ?'selected':''}>🟡 Bientôt</option>
+            <option value="low"  ${a.prio==='low' ?'selected':''}>🟢 Un jour</option>
+          </select>
+          <span style="font-size:13px;font-weight:600">${a.prix.toLocaleString('fr-FR')} €</span>
+          <button class="btn btn-danger btn-sm" onclick="delAchat(${a.id})">✕</button>
+        </div>
+      </div>
+      <div style="display:flex;align-items:center;gap:8px">
+        <div class="prog" style="flex:1"><div class="pf" style="width:${pct}%;background:${pct<30?'var(--red)':pct<70?'var(--amber)':'var(--green)'}"></div></div>
+        <span style="font-size:11px;color:var(--t2);white-space:nowrap">${a.saved}/${a.prix} € (${pct}%)</span>
+        <input type="number" value="${a.saved}" min="0" max="${a.prix}" style="width:68px;font-size:12px;padding:3px 5px"
+          onchange="updSaved(${a.id},this.value)" placeholder="Économisé">
+      </div>
+    </div>`;
+  }).join('') || '<p style="font-size:13px;color:var(--t3)">Aucun objectif ajouté.</p>';
+  const tot=document.getElementById('achats-total');
+  if(tot) tot.innerHTML=`Total objectifs : <span style="color:var(--acc)">${total.toLocaleString('fr-FR')} €</span>`;
+}
+function saveAchat() {
+  const nom=document.getElementById('achat-nom').value.trim();
+  const prix=parseFloat(document.getElementById('achat-prix').value)||0;
+  const prio=document.getElementById('achat-prio').value;
+  const saved=parseFloat(document.getElementById('achat-saved').value)||0;
+  const eid=document.getElementById('achat-id').value;
+  if(!nom||!prix) return;
+  if(eid){const a=S.achats.find(x=>x.id==eid);if(a)Object.assign(a,{nom,prix,prio,saved});}
+  else S.achats.push({id:Date.now(),nom,prix,saved,prio});
+  persist(); closeModal('modal-achat'); renderAchats();
+  document.getElementById('achat-id').value='';
+}
+function delAchat(id){S.achats=S.achats.filter(a=>a.id!==id);persist();renderAchats();}
+function updSaved(id,v){const a=S.achats.find(x=>x.id===id);if(a){a.saved=parseFloat(v)||0;persist();renderAchats();renderDashboard();}}
+function updPrio(id,v){const a=S.achats.find(x=>x.id===id);if(a){a.prio=v;persist();renderAchats();}}
+
+// =========== GIFTS ===========
+function renderGifts() {
+  const gi = (g) => `<div class="gi">
+    <div style="display:flex;align-items:center;gap:8px">
+      <div class="gav" style="background:${g.color}20;color:${g.color}">${g.emoji}</div>
+      <span style="font-size:13px">${g.name}</span>
+    </div>
+    <div style="display:flex;align-items:center;gap:6px">
+      <input class="gbi" type="number" value="${g.budget}" min="0"
+        onchange="updGift('${g.id}',this.value)"> €
+    </div>
+  </div>`;
+  ['famille','copain','amies'].forEach(gr=>{
+    const el=document.getElementById('gift-'+gr);
+    if(el) el.innerHTML=S.gifts.filter(g=>g.group===gr).map(gi).join('');
+  });
+  updGiftTotals();
+}
+function updGift(id,v){const g=S.gifts.find(x=>x.id===id);if(g){g.budget=parseFloat(v)||0;persist();updGiftTotals();}}
+function updGiftTotals(){
+  const total=S.gifts.reduce((s,g)=>s+g.budget,0);
+  const mois=Math.ceil(total/12);
+  const t=document.getElementById('gift-total'); if(t)t.textContent=total+' €';
+  const m=document.getElementById('gift-mois');  if(m)m.textContent=mois+' €/mois';
+  const a=document.getElementById('gift-avg');   if(a)a.textContent=Math.round(total/S.gifts.length)+' €';
+  const tip=document.getElementById('tip-gift'); if(tip)tip.textContent=mois;
+}
+
+// =========== DASHBOARD ===========
+function renderDashboard() {
+  const taux = parseFloat(document.getElementById('taux')?.value || document.getElementById('taux-base')?.value || 8.71);
+  const today = new Date().toISOString().slice(0,10);
+  const curM  = today.slice(0,7);
+
+  // Real earnings from past events
+  const pastEvs = S.events.filter(e=>e.start<=today&&(e.type==='garde-done'||e.type==='garde-confirmed'||e.type==='garde-pending'||e.type==='formation'));
+  const totalReal = pastEvs.reduce((s,e)=>{
+    return s+(e.pay!=null ? e.pay : (e.type==='formation'?0:Math.round((e.dur||24)*taux)));
+  },0);
+  const extraInc = S.incomes.reduce((s,i)=>s+i.montant,0);
+  const totalDep = S.depenses.reduce((s,d)=>s+d.montant,0);
+  const totalObj = S.achats.reduce((s,a)=>s+a.prix,0);
+  const totalSaved = S.achats.reduce((s,a)=>s+a.saved,0);
+
+  // Projected total from finances
+  const projected = S.months.reduce((s,m)=>s+Math.round(m.acceptees*m.dur*taux),0);
+
+  const metrics = document.getElementById('dash-metrics');
+  if(metrics) metrics.innerHTML=`
+    <div class="metric"><div class="ml">Encaissé réel</div><div class="mv green">${totalReal.toLocaleString('fr-FR')} €</div><div class="ms">gardes effectuées</div></div>
+    <div class="metric"><div class="ml">Revenus + extras</div><div class="mv blue">${(totalReal+extraInc).toLocaleString('fr-FR')} €</div><div class="ms">gardes + suppléments</div></div>
+    <div class="metric"><div class="ml">Projeté (plan)</div><div class="mv acc">${projected.toLocaleString('fr-FR')} €</div><div class="ms">gardes acceptées à venir</div></div>
+    <div class="metric"><div class="ml">Objectifs d'achats</div><div class="mv" style="font-size:18px">${totalObj.toLocaleString('fr-FR')} €</div><div class="ms">${totalSaved>0?totalSaved+'€ économisés':'À financer'}</div></div>`;
+
+  // Next events
+  const nextEvs = S.events.filter(e=>e.start>=today).sort((a,b)=>a.start.localeCompare(b.start)).slice(0,5);
+  const nextEl = document.getElementById('dash-next');
+  if(nextEl) nextEl.innerHTML = nextEvs.length
+    ? nextEvs.map(e=>{
+        const m=TYPE_META[e.type]||TYPE_META['autre'];
+        const ds=new Date(e.start+'T12:00').toLocaleDateString('fr-FR',{weekday:'short',day:'numeric',month:'short'});
+        return `<div class="row"><span class="rl"><span class="dot" style="background:${m.dot};display:inline-block;margin-right:4px"></span>${ds} — ${e.title}</span><span class="badge ${e.type==='garde-confirmed'?'bg':e.type==='garde-done'?'bg':'ba'}" style="font-size:10px">${m.label}</span></div>`;
+      }).join('')
+    : '<p style="font-size:13px;color:var(--t3)">Aucun événement à venir. Va dans Calendrier !</p>';
+
+  // Goals
+  const goalsEl = document.getElementById('dash-goals');
+  if(goalsEl) goalsEl.innerHTML = S.achats.slice(0,5).map(a=>{
+    const pct=Math.min(100,Math.round(a.saved/a.prix*100));
+    return `<div style="margin-bottom:8px">
+      <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:2px">
+        <span>${a.nom}</span><span style="color:var(--t2)">${a.saved}/${a.prix} €</span>
+      </div>
+      <div class="prog"><div class="pf" style="width:${pct}%;background:${pct<30?'var(--red)':pct<70?'var(--amber)':'var(--green)'}"></div></div>
+    </div>`;
+  }).join('') || '<p style="font-size:13px;color:var(--t3)">Aucun objectif défini.</p>';
+
+  // Répartition (mois actuel ou premier mois)
+  const curMonthData = S.months.find(m=>m.key===curM) || S.months[0];
+  const repEl = document.getElementById('dash-rep');
+  if(repEl && curMonthData) {
+    const rev = Math.round(curMonthData.acceptees * curMonthData.dur * taux);
+    const libre = Math.max(0, rev - curMonthData.vie - curMonthData.cadeaux - curMonthData.invest - curMonthData.epargne);
+    [['Vie/Loisirs',curMonthData.vie,'#C85A2E'],['PEA',curMonthData.invest,'#2E7D5A'],['Épargne fac',curMonthData.epargne,'#2563A8'],['Cadeaux',curMonthData.cadeaux,'#9B59B6'],['Disponible',libre,'#B8860B']].forEach(([label,val,color])=>{
+      const pct=rev>0?Math.round(val/rev*100):0;
+      repEl.innerHTML+=`<div style="margin-bottom:7px">
+        <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:2px">
+          <span style="color:var(--t2)">${label}</span><span style="font-weight:500">${val} € <span style="color:var(--t3)">(${pct}%)</span></span>
+        </div>
+        <div class="prog"><div class="pf" style="width:${pct}%;background:${color}"></div></div>
+      </div>`;
+    });
+  }
+}
+
+// =========== INVEST SIM ===========
+function updateSim() {
+  const m=parseInt(document.getElementById('sim-amt')?.value||50);
+  const y=parseInt(document.getElementById('sim-yrs')?.value||10);
+  const lblM=document.getElementById('sim-lbl'); if(lblM)lblM.textContent=m+' €';
+  const lblY=document.getElementById('sim-yrs-lbl'); if(lblY)lblY.textContent=y+' ans';
+  const n=y*12,r=.08/12;
+  const total=Math.round(m*((Math.pow(1+r,n)-1)/r));
+  const verse=m*n, gain=total-verse, pct=Math.round(gain/total*100);
+  const el=document.getElementById('sim-metrics');
+  if(el)el.innerHTML=`<div class="metric"><div class="ml">Capital versé</div><div class="mv">${verse.toLocaleString('fr-FR')} €</div></div><div class="metric"><div class="ml">Capital estimé</div><div class="mv blue">${total.toLocaleString('fr-FR')} €</div></div><div class="metric"><div class="ml">Gain potentiel</div><div class="mv green">+${gain.toLocaleString('fr-FR')} €</div></div>`;
+  const bar=document.getElementById('sim-bar'); if(bar)bar.style.width=pct+'%';
+}
+
+// =========== MODALS ===========
+function openModal(id){document.getElementById(id).classList.add('open');}
+function closeModal(id){document.getElementById(id).classList.remove('open');}
+document.querySelectorAll('.mo').forEach(m=>m.addEventListener('click',e=>{if(e.target===m)m.classList.remove('open');}));
+
+// =========== EXPOSE TO WINDOW (required for onclick in HTML with type="module") ===========
+Object.assign(window, {
+  goPage, openModal, closeModal,
+  // settings
+  saveSettings,
+  // calendar
+  calMove, calJump, clickDay, addFromDay, openEvModal, saveEvent, editEv, delEv, toggleEvFields,
+  // earnings
+  refreshEarnings, overridePay,
+  // finances
+  recalc, updMonth,
+  // achats
+  renderAchats, saveAchat, delAchat, updSaved, updPrio,
+  // depenses/incomes
+  saveDepense, delDep, saveIncome, delInc,
+  // gifts
+  renderGifts, updGift,
+  // invest
+  updateSim,
+});
+
+// =========== INIT (runs after Firebase load above) ===========
+applySettings();
+document.getElementById('app-name-input').value = S.settings.appName||'Mon Orga';
+document.getElementById('prenom-input').value    = S.settings.prenom||'';
+renderCalendar();
+renderDashboard();
+renderGifts();
+recalc();
+updateSim();
+</script>
+</body>
+</html>
